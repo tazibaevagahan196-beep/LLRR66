@@ -62,9 +62,8 @@ plt.savefig('chart2_2.png')
 plt.figure()
 
 vals = Am_lst
-labels = [str(x) for x in range(1, 10)]
-#Все правильно str(x) for x in range(1, 7), 5
-explode = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1,0.1,0.1,0.1) #Что это означает?
+labels = [str(x) for x in range(1, len(vals) + 1)]
+explode = tuple(0.1 for _ in vals)
 fig, ax = plt.subplots()
 ax.pie(vals,
        labels=labels,
@@ -109,6 +108,6 @@ tfame2 = pd.DataFrame(table2, columns=['Y', 'Am_lst_2'])
 plt.bar(tfame['Y'], tfame['Am_lst'])
 plt.savefig('chart2_5.png')
 plt.figure()
-plt.bar(tfame['Y'], tfame2['Am_lst_2'])
+plt.bar(tfame2['Y'], tfame2['Am_lst_2'])
 plt.savefig('chart2_6.png')
 plt.figure()
