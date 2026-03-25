@@ -18,7 +18,7 @@ Am_lst, C_ost_lst = [], []
 for i in range(6):
     Am = (C - L) / T #Что это означает?
     # формула расчета платежа
-    val = float(Am.subs({C: 20000, T: 6, L: 0}))
+    val = float(Am.subs({C: 50000, T: 6, L: 0}))
     C_ost -= val
     Am_lst.append(round(val, 2))
     C_ost_lst.append(round(float(C_ost), 2))
