@@ -122,7 +122,7 @@ logs = []
 start = datetime(2026, 4, 1)
 
 for i in range(30):
-    ip = "207.0.113." + str(random.randint(1,100)) if i % 4 == 0 else "192.168." + str(random.randint(0,255)) + "." + str(random.randint(0,255))
+    ip = "203.0.113." + str(random.randint(1,100)) if i % 4 == 0 else "192.168." + str(random.randint(0,255)) + "." + str(random.randint(0,255))
     action = ["вход", "создать_вм", "удалить_вм", "изменение данных"][random.randint(0,3)]
     success = False if (action == "вход" and i % 5 == 0) else True
     logs.append({
@@ -143,7 +143,7 @@ f.close()
 suspicious = sum(1 for rec in logs if rec["источник_ip"].startswith("203.0.113."))
 failed_login = sum(1 for rec in logs if rec["действие"] == "вход" and not rec["успех"])
 risk_score = suspicious * 2 + failed_login * 3
-risk_level = "высокий" if risk_score > 20 else "средний" if risk_score > 10 else "низкий"
+risk_level = "высокий" if risk_score > 25 else "средний" if risk_score > 12 else "низкий"
 
 
 f = open("stats.txt", "w", encoding="utf-8")
