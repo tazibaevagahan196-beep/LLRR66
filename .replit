@@ -1,39 +1,55 @@
+
 entrypoint = "main.py"
+# Указывает, какой файл будет выполняться при запуске реплики (вместе с командой run)
+
+
 modules = ["python-3.11"]
+# Подключает системные модули через Nix – в данном случае версию Python 3.11
+
 
 [nix]
-channel = "stable-25_05"
-packages = ["glibcLocales"]
+channel = "stable-25_05"          # Канал Nix (определяет набор пакетов)
+packages = ["glibcLocales"]       # Дополнительные пакеты (локали для корректной работы некоторых библиотек)
+
 
 [unitTest]
-language = "python3"
+language = "python3"              # Язык для запуска тестов (если они есть)
+
 
 [gitHubImport]
 requiredFiles = [".replit", "replit.nix"]
+# Файлы, необходимые для корректного импорта репозитория из GitHub
+
 
 [deployment]
-run = ["python3", "main.py"]
-deploymentTarget = "cloudrun"
+run = ["python3", "main.py"]      # Команда для запуска приложения в production
+deploymentTarget = "cloudrun"     # Целевая платформа развёртывания (Cloud Run)
+
 
 [agent]
 expertMode = true
 
+
 [workflows]
-runButton = "Project"
+runButton = "Project"             # Название кнопки запуска в интерфейсе Replit
 
+# Определение рабочего процесса "Project"
 [[workflows.workflow]]
-name = "Project"
-mode = "parallel"
-author = "agent"
+name = "Project"                  # Имя процесса
+mode = "parallel"                 # Режим выполнения (параллельный)
+author = "agent"                  # Автор (агент Replit)
 
+# Задачи процесса "Project"
 [[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Run script"
+task = "workflow.run"             # Тип задачи – запуск другого workflow
+args = "Run script"               # Имя вызываемого workflow
 
+# Определение рабочего процесса "Run script"
 [[workflows.workflow]]
-name = "Run script"
-author = "agent"
+name = "Run script"               # Имя процесса
+author = "agent"                  # Автор
 
+# Задачи процесса "Run script"
 [[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "python main.py"
+task = "shell.exec"               # Тип задачи – выполнение команды в shell
+args = "python main.py"           # Команда, которая будет выполнена
